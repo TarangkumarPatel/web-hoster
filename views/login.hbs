@@ -1,0 +1,39 @@
+
+<section class="contact-me section-gap text-center alternate-bg" id="contact-me">
+    <div class="container">
+        <div class="header">
+            <h2>Login</h2>
+        </div>
+    </div>
+    <form id="contact-form" method="post" action="/login">
+        <div class="row">
+            <div class="col-12">
+                <div class="form-group">
+                    <label for="">Email</label>
+                    <input type="email" name="email" id="email" style="color: white;" placeholder="Email id" class="form-control" required />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12 ">
+                <div class="form-group">
+                    <label for="">Enter Password</label>
+                    <input type="password" name="password" id="password" style="color: white;"  placeholder="Your password please!!"
+                        class="form-control" required />
+                </div>
+            </div>
+        </div>
+
+        {{#if errorMsg}}
+        <div>
+            <p class="error">{{errorMsg}}</p><br>
+        </div>
+        {{/if}}
+        <div class="text-center mt-1">
+            <button type="submit" class="btn btn-sm btn-primary btn-curve m-auto font-weight-semi-bold">
+                <ion-icon name="" class="mr-50"></ion-icon>
+                <span>Sign in</span>
+            </button>
+        </div>
+    </form>
+</section>

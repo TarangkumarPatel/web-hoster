@@ -1,0 +1,100 @@
+<div class="container col-xxl-8 px-4 py-5 ">
+    <div class="row flex-lg-row align-items-center g-5 py-5 ">
+        <div class="col-10 text-center">
+            <h1 class="display-5 fw-bold lh-1 mb-3">Cart</h1>
+        </div>
+    </div>
+</div>
+
+{{#if data.deals}}
+<div class="row row-cols-1 row-cols-md-3" style="color:black;">
+    <div class="col-8 mb-4">
+    {{#each data.deals}}
+        <div class="card text-center col-9" style="margin: auto; padding-top:20px;">
+
+            <div class="card-body">
+                <h2 class="card-title">{{this.Deal_Name}}</h2>
+
+                <div class="row prices" style="margin: auto;">
+                    <div class="card text-dark bg-info  mb-3 col-2 clickable" style="margin: 0.5rem 1rem;" onclick="update({{this.Deal_Id}}, 'F1', {{this.Plan_Prices.F1}})">
+                        <div class="card-header">1 Month</div>
+                        <div class="card-body">
+                            <h5 class="card-title">${{this.Plan_Prices.F1}} <br>/month</h5>
+                        </div>
+                    </div>
+                    <div class="card text-dark bg-light mb-3 col-2 clickable" style="margin: 0.5rem 1rem;" onclick="update({{this.Deal_Id}}, 'F2', {{this.Plan_Prices.F2}})">
+                        <div class="card-header">12 Months</div>
+                        <div class="card-body">
+                            <h5 class="card-title">${{this.Plan_Prices.F2}}<br>/month</h5>
+                            <span class="badge rounded-pill bg-warning text-dark">5% Discount</span>
+                        </div>
+                    </div>
+                    <div class="card text-dark bg-light mb-3 col-2 clickable" style="margin: 0.5rem 1rem;" onclick="update({{this.Deal_Id}}, 'F3', {{this.Plan_Prices.F3}})">
+                        <div class="card-header">24 Months</div>
+                        <div class="card-body">
+                            <h5 class="card-title">${{this.Plan_Prices.F3}}<br>/month</h5>
+                            <span class="badge rounded-pill bg-warning text-dark">10% Discount</span>
+                        </div>
+                    </div>
+                    <div class="card text-dark bg-light mb-3 col-2 clickable" style="margin: 0.5rem 1rem;" onclick="update({{this.Deal_Id}}, 'F4', {{this.Plan_Prices.F4}})">
+                        <div class="card-header">36 Months</div>
+                        <div class="card-body">
+                            <h5 class="card-title">${{this.Plan_Prices.F4}}<br>/month</h5>
+                            <span class="badge rounded-pill bg-warning text-dark">15% Discount</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {{/each}}
+    </div>
+
+    <div class="col-4 mb-4">
+        <div id="summary" class="card" style="padding-top:20px;">
+            <div class="card-header">Order Summary</div>
+            <div class="card-body">
+                {{#each data.summary.deals}}
+                    <div id="{{this.Id}}">
+                        <h4 class="card-title">{{ this.Name }}</h4>
+                        <p class="price">{{this.Plan_Name}}: ${{this.Total}}</p>
+                    </div>
+                {{/each}}
+                <hr>
+                <p class="total">Total: ${{data.summary.total}}</p>
+
+                <a href="/checkout" class="btn btn-primary btn-lg" role="button">Checkout</a>
+            </div>
+        </div>
+    </div>
+</div>
+{{else}}
+<div class="col-12 mb-4">
+    <div class="card text-center" style="padding-top:20px;">
+        <div class="card-body">
+            <h4 class="card-title">Cart Empty</h4>
+        </div>
+    </div>
+</div>
+{{/if}}
+
+<script>
+    $('.clickable').on('click', function(event) {
+        var selectedPrice = $(this).closest("div.card")[0];
+        var pricesArea = $(this).closest("div.prices")[0];
+        $(pricesArea).children('.bg-info').removeClass('bg-info');
+        selectedPrice.classList.remove('bg-light');
+        selectedPrice.classList.add('bg-info');
+    });
+
+    function update(dealId, option, price) {
+        $.post('/recalculateTotal', {Deal_Id: dealId, Plan_Option: option, Plan_Price: price}, function(data) {
+            if (data.Name) {
+                var dealSummary = $('#'+dealId)[0];
+                $(dealSummary).children('.price').text(data.Name + ': $'+ data.Price);
+                $(dealSummary).children('.total').text('$' + data.Price);
+
+                $('#summary .total').text('Total: $' + data.Total);
+            }
+        });
+    }
+</script>

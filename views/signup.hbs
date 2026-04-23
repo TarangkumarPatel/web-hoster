@@ -1,0 +1,136 @@
+
+<section class="contact-me section-gap text-center alternate-bg" id="contact-me">
+    <div class="container">
+        <div class="header">
+            <h2>Sign Up</h2>
+        </div>
+        {{#if data.nullCheck}}
+        <div class="error">
+            <p>Please fill out all the fields</p><br>
+        </div>
+        {{/if}}
+        <form id="contact-form" method="post" action="/signup">
+            <div class="row">
+                <div class="col-6 ">
+                    <div class="form-group">
+                        <label for="">Enter Name</label>
+                        <input type="text" name="name" placeholder="Your name please!!" class="form-control" required />
+                    </div>
+                </div>
+                {{#if data.nameCheck}}
+                <div class="error">
+                    <p>Name should not contain special Characters or Number</p><br>
+                </div>
+                {{/if}}
+                <div class="col-6">
+                    <div class="form-group">
+                        <label for="">Email Address</label>
+                        <input type="email" name="email" placeholder="name@example.com" class="form-control" required />
+                    </div>
+                </div>
+                {{#if data.emailCheck}}
+                <div class="error">
+                    <p>Please enter valid E-mail (e.g. Abcd012etc@gmail.com)</p><br>
+                </div>
+                {{/if}}
+            </div>
+            <div class="row">
+                <div class="col-7">
+                    <div class="form-group">
+                        <label for="">Enter Address</label>
+                        <textarea name="address" rows="6" class="form-control" placeholder="Address"
+                            required></textarea>
+                    </div>
+                </div>
+                <div class="col-5">
+                    <div class="form-group">
+                        <label for="">Password</label>
+                        <input name="password" type="password" placeholder="Min 1 special char" class="form-control"
+                            required />
+                    </div>
+                    {{#if data.passwordCheck}}
+                    <div class="error">
+                        <p>Password must be 6 to 8 characters long with atleast 1 special character (@,#,$,*)</p><br>
+                    </div>
+                    {{/if}}
+                    <div class="form-group">
+                        <label for="">City</label>
+                        <input name="city" type="text" placeholder="Ex. Toronto" class="form-control" list="cities"
+                            required />
+                        <datalist id="cities">
+                            <option value="Ottawa">
+                            <option value="Calgary">
+                            <option value="Quebec">
+                            <option value="Toronto">
+                            <option value="Montreal">
+                            <option value="Vancouver">
+                        </datalist>
+                    </div>
+                    {{#if data.cityCheck}}
+                    <div class="error">
+                        <p>City name should not contain special characters or numbers</p><br>
+                    </div>
+                    {{/if}}
+                    <div class="form-group">
+                        <label for="">Postal Code</label>
+                        <input name="postalcode" type="text" placeholder="M1A 656" class="form-control" required />
+                    </div>
+                    {{#if data.postalCheck}}
+                    <div class="error">
+                        <p>Postal code must be in the format "A1B 2C3"</p><br>
+                    </div>
+                    {{/if}}
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-6">
+                    <div class="form-group mb-1">
+                        <label for="" class="mr-2 mb-75 font-size-sm">Type of message ?</label>
+                        <div class="form-radio-group">
+                            <div class="mr-2">
+                                <input type="radio" name="type" id="type-1" value="question" checked required>
+                                <label for="type-1" style="color: blue;">Question</label>
+                            </div>
+                            <div class="mr-2">
+                                <input type="radio" name="type" id="type-2" value="comment" required>
+                                <label for="type-2" style="color: blue;">Comment</label>
+                            </div>
+                            <div>
+                                <input type="radio" name="type" id="type-3" value="hiring" required>
+                                <label for="type-3" style="color: blue;">Review</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6" style="display: none;" id="rate-container">
+                    <div class="form-group">
+                        <label for="">Hourly Rate</label>
+                        <input name="rate" type="number" placeholder="99" class="form-control" min="0"
+                            id="rate-input" />
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12">
+                    <div class="form-group">
+                        <label for="">Enter Message</label>
+                        <textarea name="message" rows="5" class="form-control" placeholder="Message"
+                            required></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-1">
+                <button type="submit" class="btn btn-sm btn-primary btn-curve m-auto font-weight-semi-bold">
+                    <ion-icon name="paper-plane" class="mr-50"></ion-icon>
+                    <span>Submit</span>
+                </button>
+            </div>
+            <div class="text-center mt-1">
+                <button type="submit" class="btn btn-sm btn-primary btn-curve m-auto font-weight-semi-bold">
+                    <ion-icon name="cancel" class="mr-50"></ion-icon>
+                    <span>Clear</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</section>

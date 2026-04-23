@@ -1,0 +1,126 @@
+<section class="contact-me section-gap text-center alternate-bg" id="contact-me">
+    <div class="container">
+        <div class="header">
+            <h2>Welcome to Page Admin</h2>
+            {{#if data.Deal_Id}}
+            <h2>Update an existing Plan</h2>
+            {{else}}
+            <h2>Create a new Plan</h2>
+            {{/if}}
+        </div>
+    </div>
+</section>
+<section class="contact-me section-gap text-center alternate-bg" id="contact-me">
+    <div class="container">
+        <div class="header">
+            {{#if data.Deal_Id}}
+                <h2>Update Plan</h2>
+            {{else}}
+                <h2>Create Plan</h2>
+            {{/if}}
+        </div>
+        {{#if submitError}}
+        <div class="error">
+            <p>Failed to create or upload deal</p><br>
+        </div>
+        {{/if}}
+        {{#if data.Deal_Id}}
+        <form id="contact-form" method="post" action="/edit/{{data.Deal_Id}}" enctype="multipart/form-data">
+        {{else}}
+        <form id="contact-form" method="post" action="/admin" enctype="multipart/form-data">
+        {{/if}}
+            <div class="row">
+                {{#if data.Deal_Id}}
+                <div style="display: none;">
+                    <div class="form-group">
+                        <label for="">Logo</label>
+                        <input type="text" name="Deal_Id" class="form-control" placeholder="Deal Id" value="{{data.Deal_Id}}" />
+                    </div>
+                </div>
+                {{/if}}
+                <div class="col-6 ">
+                    <div class="form-group">
+                        <label for="">Logo</label>
+                        <input type="file" name="logo" class="form-control" style="padding: 5px;" accept=".gif,.jpg,.png" />
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="form-group">
+                        <label for="">Deal Name</label>
+                        <input type="text" name="Deal_Name" placeholder="Enter Deal Name!" value="{{data.Deal_Name}}" class="form-control" required />
+                    </div>
+                </div>
+                {{#if data.dnameCheck}}
+                <div class="error">
+                    <p>Deal Name should not contain special Characters or Number</p><br>
+                </div>
+                {{/if}}
+            </div>
+            <div class="row">
+                <div class="col-6">
+                    <div class="form-group">
+                        <label for="">Deal Price</label>
+                        <input type="number" name="Deal_Price" placeholder="Enter Deal price please!!" step="0.01" value="{{data.Deal_Price}}" class="form-control" required />
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="form-group">
+                        <label for="">Popular Deal</label>
+                        <input name="Pop_Plan" type="checkbox" {{#if data.Pop_Plan}} checked {{/if}} class="form-control">
+                    </div>
+                </div>
+            </div>
+                    {{#if data.Description_Id}}
+                    <div class="form-group" style="display: none;">
+                        <label for="">Feature1</label>
+                        <input name="Description_Id" type="text" placeholder="Description Id" value="{{data.Description_Id}}" class="form-control" />
+                    </div>
+                    {{/if}}
+                    <div class="form-group">
+                        <label for="">Feature1</label>
+                        <input name="Feature1" type="text" placeholder="Feature 1" class="form-control" value="{{data.F1}}" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="">Feature2</label>
+                        <input name="Feature2" type="text" placeholder="Feature 2" class="form-control" value="{{data.F2}}" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="">Feature3</label>
+                        <input name="Feature3" type="text" placeholder="Feature 3" class="form-control" value="{{data.F3}}" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="">Feature4</label>
+                        <input name="Feature4" type="text" placeholder="Feature 4" class="form-control" value="{{data.F4}}" required />
+                    </div>
+            </div>
+            <div class="text-center mt-1">
+                <button type="submit" class="btn btn-sm btn-primary btn-curve m-auto font-weight-semi-bold">
+                    <ion-icon name="paper-plane" class="mr-50"></ion-icon>
+                    <span>Submit</span>
+                </button>
+            </div>
+            <div class="text-center mt-1">
+                <button type="submit" class="btn btn-sm btn-primary btn-curve m-auto font-weight-semi-bold">
+                    <ion-icon name="cancel" class="mr-50"></ion-icon>
+                    <span>Clear</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</section>
+
+
+
+{{!-- UPDATE PLAN --}}
+
+{{#if data.remove}}  
+        <div class="row" id="i1">
+            <h2 class="contact-heading">Enter Plan ID</h2>
+        </div>   
+         {{#if data.nullCheck}}
+                <div class = "error">
+                    <p>{{data.nullCheck}}</p><br>
+                </div>
+        {{/if}}
+
+{{/if}}

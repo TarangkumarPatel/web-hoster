@@ -1,0 +1,55 @@
+<div class="container col-xxl-8 px-4 py-5 ">
+    <div class="row flex-lg-row-reverse align-items-center g-5 py-5 ">
+        <div class="col-10 col-sm-8 col-lg-6">
+            <img src="../Images/img1.jpg" class="d-block mx-lg-auto img-fluid" alt="Bootstrap Themes" width="700"
+                height="500" loading="lazy">
+        </div>
+        <div class="col-lg-6 ">
+            <h1 class="display-5 fw-bold lh-1 mb-3">Canadian Web Hosting Services</h1>
+            <p class="lead" style="color:black">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+                eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud
+                exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. </p>
+            <div class="d-grid gap-2 d-md-flex justify-content-md-start text-center">
+
+                <button type="button" class="btn btn-outline-secondary btn-lg px-4">Compare Plans Today</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="row row-cols-1 row-cols-md-3" style="margin-bottom: 50px;color:black;">
+    {{#each data.deals}}
+    <div class="col-4 mb-4">
+        <div class="card text-center" style="padding-top:20px;">
+            {{#if this.Deal_Logo}}
+                <img src="data:{{this.Deal_Logo}}" class="img-thumbnail" style="width:80px; margin:auto;" alt="plan_logo">
+            {{else}}
+                <span class="fa fa-bicycle fa-3x"></span>
+            {{/if}}
+            <div class="card-body">
+                <h2 class="card-title">{{this.Deal_Name}}</h2>
+                <p class="card-text">
+                    {{#if this.Pop_Plan}}
+                        (Most Popular)
+                    {{/if}}
+                <h4>${{this.Deal_Price}} only</h4><br>
+                {{this.feature.F1}}<br>
+                {{this.feature.F2}}<br>
+                {{this.feature.F3}}<br>
+                {{this.feature.F4}}<br>
+                </p>
+
+                <div class="row">
+                {{#if this.Allow_Edit}}
+                <a href="/edit/{{this.Deal_Id}}" class="btn btn-outline-secondary btn-sm px-3 col-6" 
+                    style="width: 100px; margin: auto;" role="button">Edit</a>
+                {{/if}}
+                <a href="/addToCart/{{this.Deal_Id}}/{{this.Deal_Price}}" class="btn btn-outline-secondary btn-sm col-6" 
+                    style="width: 100px; margin: auto;" role="button">Add to Cart</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {{/each}}
+</div>

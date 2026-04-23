@@ -1,0 +1,31 @@
+<div class="container col-xxl-8 px-4 py-5 ">
+    <div class="row flex-lg-row align-items-center g-5 py-5 ">
+        <div class="col-10 text-center">
+            <h1 class="display-5 fw-bold lh-1 mb-3">Dashboard</h1>
+        </div>
+        <div class="col-2" style="float: right;">
+        {{#equal data.role 'USER'}}
+            <a href="/cart">
+                <img src="/Images/cart.png" style="width:50px;"/> View Cart
+            </a>
+        {{/equal}}
+        {{#equal data.role 'ADMIN'}}
+            <a href="/admin">Create Plan</a>
+        {{/equal}}
+        </div>
+    </div>
+</div>
+
+<div class="row row-cols-1 row-cols-md-3" style="margin-bottom: 50px;color:black;">
+    <div class="col-6">
+        <div class="card" style="padding-top:20px;">
+            <div class="card-body">
+                <h2 class="card-title">Profile</h2>
+                <p>Name: {{data.name}}</p>
+                <p>Email: {{data.email}}</p>
+                <p>City: {{data.city}}</p>
+                <p>Postal Code: {{data.postal}}</p>
+            </div>
+        </div>
+    </div>
+</div>
